@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Logistics Sim PRO</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-container">
+        <header>
+            <h1>Smart Logistics <span class="version">v2.5 (Dinámico)</span></h1>
+            <p id="phase-display" style="color: var(--primary); font-weight: 800; font-size: 1.2rem; margin-top: 10px; background: rgba(6, 182, 212, 0.1); padding: 5px 15px; border-radius: 10px; display: inline-block;">ESPERANDO INICIO...</p>
+            <p class="subtitle">Concurrent Programming - Unit 3</p>
+        </header>
+
+        <div class="main-grid">
+            <aside class="panel">
+                <h2>Semaphores</h2>
+                <div class="sem-card" id="sem-mutex">
+                    <div class="light-indicator active"></div> MUTEX: <span class="sem-val">1</span>
+                </div>
+                <div class="sem-card" id="sem-empty">
+                    EMPTY: <span class="sem-val">6</span>
+                    <div class="progress-container"><div class="progress-bar" style="width: 100%"></div></div>
+                </div>
+                <div class="sem-card" id="sem-full">
+                    FULL: <span class="sem-val">0</span>
+                    <div class="progress-container"><div class="progress-bar"></div></div>
+                </div>
+            </aside>
+
+            <main class="simulation-scene">
+                <div class="production-line">
+                    <div class="robot-area">
+                        <div class="robot" id="robot-alfa">
+                            <div class="robot-icon">🤖</div>
+                            <div class="robot-status">IDLE</div>
+                        </div>
+                    </div>
+
+                    <div class="conveyor-container">
+                        <div class="conveyor-belt" id="belt">
+                            <div class="belt-texture"></div>
+                            <div class="slots-container">
+                                <div class="slot" id="slot-0"></div>
+                                <div class="slot" id="slot-1"></div>
+                                <div class="slot" id="slot-2"></div>
+                                <div class="slot" id="slot-3"></div>
+                                <div class="slot" id="slot-4"></div>
+                                <div class="slot" id="slot-5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="delivery-area">
+                        <div class="truck-container entered" id="truck-v">
+                            <div class="worker">👷</div>
+                            <div class="truck-icon">🚛</div>
+                            <div class="truck-bed" id="truck-bed"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <aside class="panel">
+                <h2>System Logs</h2>
+                <div id="log-container"></div>
+            </aside>
+        </div>
+
+        <footer class="main-controls">
+            <button id="start-btn" class="btn btn-glow">START MISSION</button>
+            <button id="stop-btn" class="btn btn-outline">HALT</button>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
